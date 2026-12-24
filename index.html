@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job tracking and billing platform</title>
+<meta name="claude:search" content="Portfolio case study of a job tracking and billing platform for a logistics services business. Covers the problem, the flow from first email to final invoice, screenshots with sample data, risk controls and results. Charcoal and orange page with large product screenshots.">
+<meta name="description" content="How I designed and launched a platform that takes a logistics job from the client's first email to the final invoice.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141518);--ink:light-dark(#1f2126,#f3f1ef);--soft:light-dark(#565a63,#b9b6b3);--line:light-dark(#dcdcdf,#3a3c42);--sky:#ff7a4d;--tint:light-dark(#ffe9e0,#3a2119);--link:light-dark(#a83a14,#ff9a76)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Libre Franklin',Inter,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:19ch}h2{font-size:clamp(26px,3.2vw,38px);max-width:24ch}h3{font-size:20px;line-height:1.25}
+p{margin:.7em 0 0;max-width:66ch}a{color:var(--link)}
+.band{padding:clamp(44px,6vw,84px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+.hero{background:#1f2126;color:#fff;padding-bottom:0;overflow:hidden}.hero a{color:var(--sky)}
+.hero p{color:#dcdad8;font-size:18px}.hero .by{font-size:16px;margin-bottom:0}
+.hero figure{margin:clamp(28px,4vw,48px) 0 0}.hero .crop{max-height:480px;overflow:hidden;border-radius:12px 12px 0 0}
+.nums{background:var(--sky);color:#1f2126;padding-block:30px}
+.nums .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.nums b{display:block;font:700 clamp(32px,4vw,46px)/1.05 'Libre Franklin',sans-serif}.nums span{display:block;font-size:15px;line-height:1.4;margin-top:6px}
+figure{margin:28px 0 0}figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:none;cursor:zoom-in}
+.hero .shot{border:0;border-radius:0}.shot img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.tint{background:var(--tint)}
+.flow{list-style:none;margin:32px 0 0;padding:0}
+.flow li{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.5fr);gap:8px 24px;padding:16px 0;border-top:1px solid light-dark(#f0c3b2,#6a4133)}
+.flow p{margin:0}.who{font-size:14px;font-weight:600;align-self:start;justify-self:start;padding:3px 11px;border-radius:99px;background:#1f2126;color:#fff}.who.p{background:var(--sky);color:#1f2126}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;margin-top:32px}.pair p{margin-top:.4em}
+.screen+.screen{margin-top:clamp(48px,6vw,76px)}.screen{margin-top:36px}
+.two{columns:2;column-gap:56px;margin:14px 0 0;padding-left:20px}.two li{break-inside:avoid;margin-bottom:10px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;margin-top:28px}.split ul{padding-left:20px;margin:12px 0 0}.split li{margin-bottom:9px}
+.end{background:#1f2126;color:#dcdad8}.end h2{color:#fff}.end a{color:var(--sky)}
+dialog{border:0;padding:0;width:96vw;max-width:96vw;height:92vh;max-height:92vh;background:#1f2126;border-radius:10px}dialog::backdrop{background:#0008}
+dialog div{overflow:auto;height:100%}dialog img{display:block;width:max(100%,1200px);height:auto}
+dialog button{position:absolute;right:14px;top:14px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--sky);color:#1f2126;font:600 16px Inter,sans-serif;cursor:pointer}
+@media(max-width:760px){.nums .in{grid-template-columns:1fr 1fr}.pair,.split{grid-template-columns:minmax(0,1fr)}.two{columns:1}.flow li{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band hero"><div class="in">
+<h1>One platform, from the client’s first email to the final invoice</h1>
+<p>I designed and launched a job tracking and billing platform for a logistics services business that handles hundreds of export jobs a month. It replaced a hand-kept spreadsheet that left invoices at risk of never being billed.</p>
+<figure><div class="crop"><button class="shot" aria-label="Enlarge the status report screenshot"><img src="img/status.webp" width="2160" height="1290" alt="Status report: a table of invoices with status, stage, container, filing number and clearance date, coloured by status"></button></div></figure>
+</div></header>
+<section class="band nums" aria-label="Key figures"><div class="in">
+<div><b>~2 days</b><span>of manual work saved a week, by my own estimate</span></div>
+<div><b>90%+</b><span>fewer bills to raise and check</span></div>
+<div><b>Dozens</b><span>of invoices found at risk of going unbilled</span></div>
+<div><b>All day</b><span>automatic updates, instead of once a day by hand</span></div>
+</div></section>
+<main>
+<section class="band"><div class="in"><h2>Work was done, but not always billed</h2>
+<p>Every export job needs a customs filing before the goods can leave the country. Along the way the business pays port and warehouse charges for the client, then bills them back.</p>
+<p>The details of each job were spread across emails, chat groups and Excel. Someone typed them into a status report every day, and billing relied on that report being right. When I reconciled several months of client invoices with the billing ledger, dozens had a customs filing but no billing entry. That is a risk of lost income, not a proven loss, and nobody could see it.</p>
+</div></section>
+<section class="band tint"><div class="in"><h2>How a job moves through the platform</h2>
+<ol class="flow">
+<li><span class="who">Automatic</span><h3>The job opens itself</h3><p>The platform reads the client’s email and pulls the invoice number, packages, volume and destination from the attached PDFs.</p></li>
+<li><span class="who p">Person</span><h3>Customs filing</h3><p>The team prepares and submits the customs filing. This step stays manual.</p></li>
+<li><span class="who">Automatic</span><h3>Customs papers come in</h3><p>Filing numbers arrive by email. A small phone app picks up customs copies and port receipts that the team shares in chat.</p></li>
+<li><span class="who">Automatic</span><h3>Papers are checked against each other</h3><p>Differences between the customs copy and the client’s invoice raise an alert.</p></li>
+<li><span class="who">Automatic</span><h3>Cleared jobs become ready to bill</h3><p>Once customs gives its export clearance, the job joins the billing list without anyone moving it.</p></li>
+<li><span class="who p">Person</span><h3>Charges are reviewed</h3><p>Standard charges are worked out and receipts are matched. A person fills any gaps and approves.</p></li>
+<li><span class="who">Automatic</span><h3>The bills are made</h3><p>Jobs are grouped into a few consolidated bills, each with a schedule listing every invoice.</p></li>
+</ol></div></section>
+<section class="band"><div class="in"><h2>Inside the platform</h2>
+<p>These are the platform’s real screens, running on made-up records. Names, numbers and dates are samples, and amounts are masked as xxxx. Select a screen to enlarge it.</p>
+<div class="screen"><h3>Deadlines are visible before they pass</h3><p>A customs filing lapses if the goods aren’t cleared in time. Jobs with only a few days left are counted at the top and listed first.</p>
+<figure><button class="shot" aria-label="Enlarge the deadline screenshot"><img loading="lazy" src="img/deadline.webp" width="2160" height="780" alt="Customs filings awaiting clearance, with labels showing 2 and 4 days left"></button></figure></div>
+<div class="screen"><h3>Changes reach the team as alerts</h3><p>Revised invoices, mismatched container numbers and customs amendments used to sit in someone’s inbox. Now each one shows what changed, and whether the job was already billed.</p>
+<figure><button class="shot" aria-label="Enlarge the notifications screenshot"><img loading="lazy" src="img/notifications.webp" width="2160" height="1145" alt="Notifications: a container mismatch, a revised invoice, an unclear shipment type and an amendment after billing"></button></figure></div>
+<div class="screen"><h3>Unclear jobs can’t be billed</h3><p>A full container (FCL) and a shared one (LCL) are charged differently. If the papers disagree on which it is, the job is held until a person confirms. The unticked row here is on hold.</p>
+<figure><button class="shot" aria-label="Enlarge the billing list screenshot"><img loading="lazy" src="img/ready.webp" width="2160" height="1041" alt="Ready to bill list, oldest first, with one unticked job asking FCL or LCL"></button></figure></div>
+<div class="screen"><h3>Missing charges stand out</h3><p>Blue boxes are worked out by the platform. Yellow boxes are costs still waiting for an amount, so a reimbursable charge is hard to forget. Matched receipts open from the same row.</p>
+<figure><button class="shot" aria-label="Enlarge the charge sheet screenshot"><img loading="lazy" src="img/sheet.webp" width="2160" height="836" alt="Charge sheet with masked amounts, yellow boxes for missing charges and a list of items to check"></button></figure></div>
+<div class="screen"><h3>Management sees the whole operation</h3><p>Dashboards show workload, filing speed and rework. Others cover sales and tax.</p>
+<figure><button class="shot" aria-label="Enlarge the dashboard screenshot"><img loading="lazy" src="img/dashboard.webp" width="2160" height="920" alt="Clearance dashboard with key figures and monthly customs filings by unit and shipment type"></button></figure></div>
+</div></section>
+<section class="band tint"><div class="in"><h2>Risk controls built into the process</h2>
+<div class="pair">
+<div><h3>Wrong container numbers</h3><p>Every container number carries a check digit. The platform tests it, and compares the number across the papers.</p></div>
+<div><h3>Bills made on bad data</h3><p>Bills can’t be made while a clearance date, container or shipment type is missing or in doubt.</p></div>
+<div><h3>Costs paid but not recovered</h3><p>Receipts are matched to jobs. Anything without a receipt or an amount stays marked until someone deals with it.</p></div>
+<div><h3>Changes nobody noticed</h3><p>Old and new values are kept with the date, the source and the person, so any correction can be traced.</p></div>
+<div><h3>Access to sensitive figures</h3><p>Billing and management reports are switched on per person. Being an administrator doesn’t open them.</p></div>
+<div><h3>Reconciliation with the ledger</h3><p>Jobs are compared with the bill register, and anything already billed is flagged before it can be billed twice.</p></div>
+</div></div></section>
+<section class="band"><div class="in"><h2>Where the numbers come from</h2>
+<ul class="two">
+<li><b>About two days a week</b> is my estimate of the manual work removed. It wasn’t timed.</li>
+<li><b>90%+ fewer bills</b> compares consolidated bills with one bill per job. This came from a Python billing tool I introduced first, whose rules the platform now uses.</li>
+<li><b>Dozens of invoices at risk</b> comes from checking several months of invoices against the billing ledger.</li>
+<li>Figures are rounded, and the business and its client are not named, to keep their information private.</li>
+</ul></div></section>
+</main>
+<footer class="band end"><div class="in"><h2>Find the gap, build the control</h2><p>I work on financial risk, controls and process problems, and I use AI to turn the answers into working tools.</p></div></footer>
+<dialog id="big" aria-label="Enlarged screenshot"><div><img alt=""></div><button id="shut">Close</button></dialog>
+<script>
+{const d=document.getElementById('big'),i=d.querySelector('img');
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');i.src=s.src;i.alt=s.alt;d.showModal()}));
+document.getElementById('shut').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+</script></body></html>
